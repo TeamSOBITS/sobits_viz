@@ -1,0 +1,116 @@
+# SOBIT PRO in the viewer: the application id, behaviour, and `views` block,
+# which says what is shown and bridged. Regenerate the layout:
+#   python3 blueprint/make_blueprint.py --params config/sobit_pro/sobit_pro.yaml
+# Override anything from the launch file or with `--ros-args -p <name>:=<value>`.
+/**:
+  ros__parameters:
+    app_id: "sobit_pro"
+
+    # ----------------------------------------------------------- Running
+    # The viewer itself (mode, ports) is the launch file's; see rerun.launch.py.
+    # How much the bridge buffers while serving, so a viewer that attaches late
+    # still gets the data logged before it arrived. Only used by `serve`.
+    server_memory_limit: "2GiB"
+
+    executor_threads: 4
+
+    # Bytes an entity may accumulate before the SDK sends it. Below one row, so
+    # each sample ships as logged; an exported RERUN_FLUSH_NUM_BYTES wins.
+    flush_num_bytes: 1000
+
+    # ------------------------------------------------------------------ Views
+    views:
+      scene:
+        name: "Scene"
+        enable: true
+        # TF arrives prefixed `sobit_pro/`; the bridge strips it.
+        target_frame: "odom"
+        show_collision: false
+        embed_urdf: true
+        tf_rate_limit_hz: 20.0
+
+      cameras:
+        head_camera:
+          name: "Head"
+          enable: true
+          frustum_size_m: 0.3
+          color:
+            use_compressed: true
+            # false logs the stream as static: the panel still refreshes every
+            # frame but the viewer keeps none, so the session stops growing.
+            history: false
+          depth:
+            enable: true
+            rate_limit_hz: 30.0
+            datatype: "u16"
+            history: false
+            colormap: "viridis"
+        hand_camera:
+          name: "Hand"
+          enable: true
+          frustum_size_m: 0.3
+          color:
+            use_compressed: true
+            # false logs the stream as static: the panel still refreshes every
+            # frame but the viewer keeps none, so the session stops growing.
+            history: false
+          depth:
+            enable: true
+            rate_limit_hz: 30.0
+            datatype: "u16"
+            history: false
+            colormap: "viridis"
+        plate_camera:
+          name: "Plate"
+          enable: true
+          frustum_size_m: 0.3
+          color:
+            use_compressed: true
+            # false logs the stream as static: the panel still refreshes every
+            # frame but the viewer keeps none, so the session stops growing.
+            history: false
+          depth:
+            enable: true
+            rate_limit_hz: 30.0
+            datatype: "u16"
+            history: false
+            colormap: "viridis"
+
+      lidars:
+        lidar:
+          enable: true
+          rate_limit_hz: 10.0
+          point_radius_m: 0.02
+          color: [255, 96, 96]
+
+      joints:
+        rate_limit_hz: 30.0
+        tabs: ["head", "arm", "hand"]
+        head:
+          name: "Head"
+          groups: ["head"]
+          position: true
+          velocity: false
+          effort: false
+          command: true
+        arm:
+          name: "Arm"
+          groups: ["arm"]
+          position: true
+          velocity: true
+          effort: false
+          command: true
+        hand:
+          name: "Hand"
+          groups: ["hand"]
+          position: true
+          velocity: false
+          effort: false
+          command: false
+
+      base:
+        name: "Base"
+        enable: true
+        position: false
+        velocity: true
+        command: true
