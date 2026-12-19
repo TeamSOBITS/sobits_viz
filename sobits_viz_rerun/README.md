@@ -249,9 +249,10 @@ same frame; SOBIT LIGHT's `sobit_light/` TF prefix is stripped the same way.
 Set `enable_frame_prefix:=false` to turn that off, or `frame_prefix:=other/`
 to strip something else.
 
-**Depth units.** SOBIT HOME's head camera publishes millimetres as `16UC1` on
-the real robot and metres as `32FC1` in simulation. Both are handled. Simulated
-depth pixels beyond the far clip arrive as infinity and are logged as "no
+**Depth units.** The robots publish depth as `16UC1` millimetres on the real
+robot and in every simulator (`sim_depth_to_mm` converts the simulator's
+`32FC1` metres, 0 outside the camera range). `32FC1` metres are still handled:
+pixels beyond the far clip arrive as infinity and are logged as "no
 measurement", otherwise they would stretch the viewer's depth range.
 
 **Bandwidth.** Three raw colour streams at 30 Hz, as on SOBIT HOME, are
