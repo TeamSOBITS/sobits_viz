@@ -31,6 +31,7 @@ cameras, joint groups, lidars and topics come from the robot's descriptor; see
 | --- | --- | --- | --- |
 | SOBIT HOME | `sobit_home` | `ros2 launch sobit_home_bringup sim_minimal.launch.py headless:=true use_rviz:=false` | Wrist cameras name their frame `hand_*_camera_optical_frame`; five `.dae` covers fail Rerun's COLLADA reader |
 | SOBIT LIGHT | `sobit_light` | `ros2 launch sobit_light_bringup sim_minimal.launch.py headless:=true use_rviz:=false enable_moveit:=false` | TF frames are prefixed `sobit_light/` by default, which the bridge strips |
+| SOBIT PRO | `sobit_pro` | `ros2 launch sobit_pro_bringup sim_minimal.launch.py headless:=true` | TF frames are prefixed `sobit_pro/` by default, which the bridge strips; head, hand and plate RGB-D cameras |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

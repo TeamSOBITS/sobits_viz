@@ -10,7 +10,7 @@
 
 # SOBITS Viz
 
-SOBITS Vizは，TeamSOBITSのロボット（SOBIT HOME，SOBIT LIGHT，...）向けの
+SOBITS Vizは，TeamSOBITSのロボット（SOBIT HOME，SOBIT LIGHT，SOBIT PRO，...）向けの
 可視化ツールをまとめたモノレポです。すべての可視化ツールは1つのロボット
 記述を共有します: 各ロボットのdescriptionパッケージが持つ`<robot>.robot.yaml`記述子
 （[sobits_robot_descriptor](https://github.com/TeamSOBITS/sobits_robot_descriptor)で読み込み）と，

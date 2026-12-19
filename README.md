@@ -11,7 +11,7 @@
 # SOBITS Viz
 
 SOBITS Viz is a monorepo of visualizers for TeamSOBITS robots (SOBIT HOME,
-SOBIT LIGHT, ...). Every visualizer shares one robot description: the
+SOBIT LIGHT, SOBIT PRO, ...). Every visualizer shares one robot description: the
 robot's `<robot>.robot.yaml` descriptor, owned by its description package and
 read through [sobits_robot_descriptor](https://github.com/TeamSOBITS/sobits_robot_descriptor),
 plus a per-robot views file. See

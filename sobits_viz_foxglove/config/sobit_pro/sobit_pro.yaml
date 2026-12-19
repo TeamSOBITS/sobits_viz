@@ -45,8 +45,8 @@
           # range_m defaults to the descriptor's.
           depth:
             enable: true
-            # The Image panel decodes 16-bit PNG compressedDepth only, and a
-            # Gazebo depth sensor always sends 32FC1, so depth is shown raw.
+            # Raw 16UC1 mm, as the real drivers and every simulator publish it
+            # (sim_depth_to_mm in sobit_pro_bringup's robot.launch.py).
             use_compressed: false
         hand_camera:
           name: "Hand"
@@ -59,8 +59,8 @@
           # range_m defaults to the descriptor's.
           depth:
             enable: true
-            # The Image panel decodes 16-bit PNG compressedDepth only, and a
-            # Gazebo depth sensor always sends 32FC1, so depth is shown raw.
+            # Raw 16UC1 mm, as the real drivers and every simulator publish it
+            # (sim_depth_to_mm in sobit_pro_bringup's robot.launch.py).
             use_compressed: false
         plate_camera:
           name: "Plate"
@@ -73,8 +73,8 @@
           # range_m defaults to the descriptor's.
           depth:
             enable: true
-            # The Image panel decodes 16-bit PNG compressedDepth only, and a
-            # Gazebo depth sensor always sends 32FC1, so depth is shown raw.
+            # Raw 16UC1 mm, as the real drivers and every simulator publish it
+            # (sim_depth_to_mm in sobit_pro_bringup's robot.launch.py).
             use_compressed: false
 
       lidars:

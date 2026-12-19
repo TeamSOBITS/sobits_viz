@@ -17,6 +17,7 @@ viewers read, resolved by
 | --- | --- | --- | --- |
 | SOBIT HOME | `sobit_home` | `ros2 launch sobit_home_bringup sim_minimal.launch.py headless:=true use_rviz:=false` | bare frame names |
 | SOBIT LIGHT | `sobit_light` | `ros2 launch sobit_light_bringup sim_minimal.launch.py headless:=true use_rviz:=false enable_moveit:=false` | frames prefixed `sobit_light/` |
+| SOBIT PRO | `sobit_pro` | `ros2 launch sobit_pro_bringup sim_minimal.launch.py headless:=true` | frames prefixed `sobit_pro/`; head, hand and plate RGB-D cameras |
 
 ## Requirements
 
