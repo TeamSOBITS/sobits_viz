@@ -15,8 +15,9 @@ viewers read, resolved by
 
 | Robot | `robot_name` | Bringup for testing | Notes |
 | --- | --- | --- | --- |
-| SOBIT HOME | `sobit_home` | `ros2 launch sobit_home_bringup gz_minimal.launch.py headless:=true use_rviz:=false` | bare frame names |
-| SOBIT LIGHT | `sobit_light` | `ros2 launch sobit_light_bringup gz_minimal.launch.py headless:=true use_rviz:=false enable_moveit:=false` | frames prefixed `sobit_light/` |
+| SOBIT HOME | `sobit_home` | `ros2 launch sobit_home_bringup sim_minimal.launch.py headless:=true use_rviz:=false` | bare frame names |
+| SOBIT LIGHT | `sobit_light` | `ros2 launch sobit_light_bringup sim_minimal.launch.py headless:=true use_rviz:=false enable_moveit:=false` | frames prefixed `sobit_light/` |
+| SOBIT PRO | `sobit_pro` | `ros2 launch sobit_pro_bringup sim_minimal.launch.py headless:=true` | frames prefixed `sobit_pro/`; head, hand and plate RGB-D cameras |
 
 ## Requirements
 
@@ -180,10 +181,9 @@ so `views.scene.frusta` ships `false`.
 **Depth images.** Foxglove decodes `compressedDepth` only as 16-bit PNG, so the
 depth panels subscribe to the raw image. The descriptors record the hardware
 encoding, `16UC1`, and on a robot that publishes it you can set
-`use_compressed: true`. A Gazebo depth sensor always emits `32FC1` whatever the
-SDF asks for, which is twice the bytes: measured on SOBIT HOME, 1.23 MB a frame
-against 0.92 MB for colour, enough that only 7 of 30 frames a second arrive and
-their timestamps fall far enough behind for transform lookups to fail.
+`use_compressed: true`. In simulation `sim_depth_to_mm` (sobits_sim_worlds)
+republishes the simulator's `32FC1` metres as `16UC1` millimetres, so the
+same setting applies to every simulator and the real robot.
 
 **Joints are plotted by index.** A `JointState` keeps its names in an array
 parallel to the values, and a message path filter can only test fields of the

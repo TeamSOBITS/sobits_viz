@@ -10,7 +10,7 @@
 
 # SOBITS Viz
 
-SOBITS Vizは，TeamSOBITSのロボット（SOBIT HOME，SOBIT LIGHT，...）向けの
+SOBITS Vizは，TeamSOBITSのロボット（SOBIT HOME，SOBIT LIGHT，SOBIT PRO，...）向けの
 可視化ツールをまとめたモノレポです。すべての可視化ツールは1つのロボット
 記述を共有します: 各ロボットのdescriptionパッケージが持つ`<robot>.robot.yaml`記述子
 （[sobits_robot_descriptor](https://github.com/TeamSOBITS/sobits_robot_descriptor)で読み込み）と，
@@ -56,7 +56,7 @@ colcon build --symlink-install --packages-up-to sobits_viz
 ロボットのbringupがビューアを起動するので，そこで指定します：
 
 ```sh
-ros2 launch sobit_home_bringup gz_minimal.launch.py enable_viz:=rerun
+ros2 launch sobit_home_bringup sim_minimal.launch.py enable_viz:=rerun
 ```
 
 `enable_viz`には`rerun`，`rviz`，`foxglove`を指定でき，空の場合は何も起動しません．

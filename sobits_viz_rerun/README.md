@@ -29,8 +29,9 @@ cameras, joint groups, lidars and topics come from the robot's descriptor; see
 
 | Robot | `robot_name` | Bringup for testing | Notes |
 | --- | --- | --- | --- |
-| SOBIT HOME | `sobit_home` | `ros2 launch sobit_home_bringup gz_minimal.launch.py headless:=true use_rviz:=false` | Wrist cameras name their frame `hand_*_camera_optical_frame`; five `.dae` covers fail Rerun's COLLADA reader |
-| SOBIT LIGHT | `sobit_light` | `ros2 launch sobit_light_bringup gz_minimal.launch.py headless:=true use_rviz:=false enable_moveit:=false` | TF frames are prefixed `sobit_light/` by default, which the bridge strips |
+| SOBIT HOME | `sobit_home` | `ros2 launch sobit_home_bringup sim_minimal.launch.py headless:=true use_rviz:=false` | Wrist cameras name their frame `hand_*_camera_optical_frame`; five `.dae` covers fail Rerun's COLLADA reader |
+| SOBIT LIGHT | `sobit_light` | `ros2 launch sobit_light_bringup sim_minimal.launch.py headless:=true use_rviz:=false enable_moveit:=false` | TF frames are prefixed `sobit_light/` by default, which the bridge strips |
+| SOBIT PRO | `sobit_pro` | `ros2 launch sobit_pro_bringup sim_minimal.launch.py headless:=true` | TF frames are prefixed `sobit_pro/` by default, which the bridge strips; head, hand and plate RGB-D cameras |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -70,7 +71,7 @@ Start the robot first, in simulation or on the real hardware, then the bridge.
 
 ```sh
 # Simulation, SOBIT HOME
-$ ros2 launch sobit_home_bringup gz_minimal.launch.py
+$ ros2 launch sobit_home_bringup sim_minimal.launch.py
 $ ros2 launch sobits_viz_rerun rerun.launch.py robot_name:=sobit_home use_sim_time:=true
 
 # Real robot, SOBIT HOME
@@ -248,9 +249,10 @@ same frame; SOBIT LIGHT's `sobit_light/` TF prefix is stripped the same way.
 Set `enable_frame_prefix:=false` to turn that off, or `frame_prefix:=other/`
 to strip something else.
 
-**Depth units.** SOBIT HOME's head camera publishes millimetres as `16UC1` on
-the real robot and metres as `32FC1` in simulation. Both are handled. Simulated
-depth pixels beyond the far clip arrive as infinity and are logged as "no
+**Depth units.** The robots publish depth as `16UC1` millimetres on the real
+robot and in every simulator (`sim_depth_to_mm` converts the simulator's
+`32FC1` metres, 0 outside the camera range). `32FC1` metres are still handled:
+pixels beyond the far clip arrive as infinity and are logged as "no
 measurement", otherwise they would stretch the viewer's depth range.
 
 **Bandwidth.** Three raw colour streams at 30 Hz, as on SOBIT HOME, are

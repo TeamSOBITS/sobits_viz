@@ -1,0 +1,88 @@
+# SOBIT PRO in RViz2: which displays the generated config shows.
+# Regenerate after editing:
+#   ros2 run sobits_viz_rviz make_config --params config/sobit_pro/sobit_pro.yaml
+/**:
+  ros__parameters:
+    app_id: "sobit_pro"
+
+
+    views:
+      scene:
+        name: "Scene"
+        enable: true
+        fixed_frame: "odom"
+        camera_distance_m: 3.0
+        camera_height_m: 0.4
+        show_collision: false
+        urdf: true
+        grid: true
+        description_topic: "robot_description"
+
+      tf:
+        name: "TF"
+        enable: false
+        label: true
+        axis_scale: 0.4
+        exclude: []
+
+      cameras:
+        head_camera:
+          name: "Head"
+          enable: true
+          color:
+            enable: true
+            use_compressed: true
+          # range_m defaults to the descriptor's.
+          depth:
+            name: "Head depth"
+            enable: true
+            use_compressed: true
+            # Listed in the display tree; unticked, being one point per pixel.
+            points:
+              name: "Head cloud"
+              enable: false
+              size_px: 2.0
+        hand_camera:
+          name: "Hand"
+          enable: true
+          color:
+            enable: true
+            use_compressed: true
+          # range_m defaults to the descriptor's.
+          depth:
+            name: "Hand depth"
+            enable: true
+            use_compressed: true
+            # Listed in the display tree; unticked, being one point per pixel.
+            points:
+              name: "Hand cloud"
+              enable: false
+              size_px: 2.0
+        plate_camera:
+          name: "Plate"
+          enable: true
+          color:
+            enable: true
+            use_compressed: true
+          # range_m defaults to the descriptor's.
+          depth:
+            name: "Plate depth"
+            enable: true
+            use_compressed: true
+            # Listed in the display tree; unticked, being one point per pixel.
+            points:
+              name: "Plate cloud"
+              enable: false
+              size_px: 2.0
+
+      lidars:
+        lidar:
+          name: "Lidar"
+          enable: true
+          scan: true
+          point_size_px: 3.0
+          color: [255, 0, 0]
+
+      base:
+        name: "Base"
+        enable: true
